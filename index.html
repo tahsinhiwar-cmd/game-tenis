@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uji Gerakan Tenis</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2c3122" />
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-C-7d9_ud.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-w-UtH_lV.css">
+  </head>
+  <body>
+    <main id="stage" class="stage" hidden>
+      <h1 class="visually-hidden">Uji gerakan tenis</h1>
+      <section class="court" id="court" aria-label="Bacaan ayunan">
+        <svg class="court-lines" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="half" data-side="kiri" x="0" y="0" width="200" height="300" />
+          <rect class="half" data-side="kanan" x="200" y="0" width="200" height="300" />
+          <path vector-effect="non-scaling-stroke" d="M24 0V300M376 0V300M24 176H376M200 176V300" />
+        </svg>
+        <div class="cue" id="cue" hidden>
+          <span class="cue-label" id="cue-label"></span>
+          <span class="cue-text" id="cue-text"></span>
+        </div>
+        <div class="read">
+          <p class="read-word" id="word" aria-live="polite"></p>
+          <p class="read-detail" id="detail"></p>
+        </div>
+        <div class="foot">
+          <div class="mirror" id="mirror">
+            <canvas id="skeleton" role="img" aria-label="Kerangka badan yang terbaca"></canvas>
+          </div>
+          <div class="log">
+            <p class="log-label" id="log-label">Bacaan terakhir</p>
+            <ol id="log" aria-labelledby="log-label"></ol>
+          </div>
+        </div>
+        <div class="result" id="result" tabindex="-1" hidden></div>
+      </section>
+
+      <div class="controls">
+        <p class="hint" id="hint" role="status"></p>
+        <div class="actions" id="actions">
+          <button type="button" id="test-swings">Uji 20 ayunan</button>
+          <button type="button" id="test-idle">Uji 60 detik</button>
+        </div>
+        <button type="button" id="cancel" hidden>Hentikan uji</button>
+        <button type="button" class="quiet" id="toggle-debug" aria-expanded="false" aria-controls="debug">Lainnya</button>
+      </div>
+
+      <aside class="debug" id="debug" aria-label="Pilihan lain dan angka pelacak" hidden>
+        <div class="options" id="options">
+          <fieldset class="hand">
+            <legend>Tangan pemukul</legend>
+            <label><input type="radio" name="hand" value="kanan" checked /><span>Kanan</span></label>
+            <label><input type="radio" name="hand" value="kiri" /><span>Kiri</span></label>
+          </fieldset>
+          <button type="button" class="quiet" id="record" aria-pressed="false">Rekam bebas</button>
+          <button type="button" class="quiet" id="unsent" hidden>Rekaman belum dikirim</button>
+        </div>
+        <dl class="stats" id="stats"></dl>
+        <figure class="graph">
+          <figcaption>
+            <span>Kecepatan pergelangan, m/s</span>
+            <span id="graph-now"></span>
+          </figcaption>
+          <canvas id="graph" role="img" aria-label="Grafik kecepatan pergelangan 6 detik terakhir"></canvas>
+        </figure>
+        <ol class="states" id="states" aria-label="State ayunan"></ol>
+      </aside>
+    </main>
+
+    <main id="panel" class="panel"></main>
+  </body>
+</html>
